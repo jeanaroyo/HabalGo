@@ -155,6 +155,8 @@ try {
   [$tbl, $pk, $cols] = $E[$t];
   $db->beginTransaction();
 
+  // Customers are created through New booking (findOrCreateCustomer); the list only shows customers with bookings.
+  if ($t === 'customers' && $m === 'POST') fail('Customers are added through New booking.');
   if ($t === 'bookings' && $id) {
     // A completed ride is history: it can't be edited or deleted (also enforced by trg_booking_lock).
     if (q('SELECT booking_status FROM booking WHERE booking_id=?', [$id])->fetchColumn() === 'Completed') {

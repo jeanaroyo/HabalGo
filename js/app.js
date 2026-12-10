@@ -70,7 +70,7 @@ async function dash() {
 
 async function list() {
   const c = P[page]; DATA = await api(page); q = '';
-  $('#main').innerHTML = `<div class="h"><h1>${c.t}</h1><input class="in" id="q" type="search" placeholder="Search…" aria-label="Search"><button class="bt" data-a="add">+ Add ${c.one}</button></div><div id="stats"></div><div id="body"></div>`;
+  $('#main').innerHTML = `<div class="h"><h1>${c.t}</h1><input class="in" id="q" type="search" placeholder="Search…" aria-label="Search">${page === 'customers' ? '<button class="bt" data-a="newbooking">+ New booking</button>' : `<button class="bt" data-a="add">+ Add ${c.one}</button>`}</div><div id="stats"></div><div id="body"></div>`;
   draw();
   if (pendingAdd) { pendingAdd = false; openForm(); }
 }

@@ -22,5 +22,5 @@ return [
   'port'   => $get('DB_PORT', '5432'),
   'dbname' => $get('DB_NAME', 'grp00_habalgodb'),
   'user'   => $get('DB_USER', 'habalgo_app_user'),
-  'pass'   => $get('DB_PASS', ''),
+  'pass'   => $get('DB_PASS', 'HabalGo2026'),
 ];

@@ -61,5 +61,8 @@
 ## Phone numbers
 - Customer and driver phone numbers must be 11 digits starting with 09 (e.g. 09171234567), enforced by `ck_customer_phone_format` and `ck_driver_phone_format` (`database/09_phone_rules.sql` for existing databases). The app turns `+63 917 123 4567` or `9171234567` into `09171234567` before saving.
 
+## Customers page
+- Replaced "+ Add customer" with "+ New booking". A customer added on their own never showed up, because the list only shows customers who have bookings; customers are now created through a booking (existing name = same customer). The API also refuses a direct customer POST. Edit and Delete stay for fixing a customer's details.
+
 ## Known open issue
 - The Activity 3 documentation plans four roles (`app_admin_grp`, `app_operations_grp`, `app_customer_grp`, `app_driver_grp`), but the roles script creates two (`app_runtime_grp`, `app_readonly_grp`). Not changed here; the group needs to decide which design is final.
